@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace DomainLayer.Entities;
+
+public partial class OrderItem
+{
+    public int Id { get; set; }
+
+    public int OrderId { get; set; }
+
+    public int BookId { get; set; }
+
+    public int Quantity { get; set; }
+
+    public decimal UnitPrice { get; set; }
+
+    public decimal DiscountAmount { get; set; }
+
+    public decimal LineTotal { get; set; }
+
+    public virtual Book Book { get; set; } = null!;
+
+    public virtual Order Order { get; set; } = null!;
+}
