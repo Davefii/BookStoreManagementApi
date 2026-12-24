@@ -17,19 +17,13 @@ namespace ApplicationLayer.DTOs.Books
         public string? Description { get; init; }
 
         [Range(1, int.MaxValue)]
-        public int? PublisherId { get; init; }
+        public int PublisherId { get; init; }
 
-        [Range(typeof(decimal), "0", "9999999999999999.99")]
+        [Range(typeof(decimal), "0.01", "9999999999999999.99")]
         public decimal Price { get; init; }
 
         [Range(0, int.MaxValue)]
-        public int StockQuantity { get; init; }
-
-        [Range(0, int.MaxValue)]
         public int MinimumStockLevel { get; init; }
-
-        [StringLength(500)]
-        public string? CoverImage { get; init; }
 
         [StringLength(50)]
         public string? Language { get; init; }
@@ -37,12 +31,11 @@ namespace ApplicationLayer.DTOs.Books
         [Range(1000, 9999)]
         public short? PublicationYear { get; init; }
 
-        [Required]
-        public bool IsActive { get; init; }
+        public bool IsActive { get; init; } = true;
 
-        [StringLength(500)]
-        public string? ImagePath { get; init; }
+        [MinLength(1, ErrorMessage = "A book needs at least one author.")]
+        public List<int> AuthorIds { get; init; } = [];
 
-        public DateTime CreatedAt { get; init; }
+        public List<int> CategoryIds { get; init; } = [];
     }
 }

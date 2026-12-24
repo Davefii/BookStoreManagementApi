@@ -16,6 +16,7 @@ namespace ApplicationLayer
             services.AddScoped<IPublisherService, PublisherService>();
             services.AddScoped<IWilayaService, WilayaService>();
             services.AddScoped<ICommuneService, CommuneService>();
+            services.AddScoped<IBookService, BookService>();
             return services;
         }
     }
