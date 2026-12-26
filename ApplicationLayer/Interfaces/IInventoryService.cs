@@ -1,0 +1,13 @@
+﻿using ApplicationLayer.DTOs.InventoryTransaction;
+using DomainLayer.Enums;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ApplicationLayer.Interfaces
+{
+    public interface IInventoryService
+    {
+        Task<InventoryTransactionDto> AdjustAsync(AdjustStockRequest request, int? userId, CancellationToken ct);
+    }
+}

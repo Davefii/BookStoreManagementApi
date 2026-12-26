@@ -1,0 +1,19 @@
+using ApplicationLayer.DTOs.InventoryTransaction;
+using ApplicationLayer.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace BookStoreApi.Controllers;
+
+[ApiController]
+[Route("api/v1/inventory")]
+public class InventoryController(IInventoryService inventory) : ControllerBase
+{
+    [HttpPost("adjustments")]
+    public async Task<ActionResult<InventoryTransactionDto>> Adjust(
+        AdjustStockRequest request, CancellationToken ct)
+    {
+        // userId is null until we build login
+        var result = await inventory.AdjustAsync(request, null, ct);
+        return StatusCode(StatusCodes.Status201Created, result);
+    }
+}

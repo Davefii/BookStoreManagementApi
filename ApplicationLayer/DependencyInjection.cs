@@ -17,6 +17,7 @@ namespace ApplicationLayer
             services.AddScoped<IWilayaService, WilayaService>();
             services.AddScoped<ICommuneService, CommuneService>();
             services.AddScoped<IBookService, BookService>();
+            services.AddScoped<IInventoryService, InventoryService>();
             return services;
         }
     }
