@@ -9,5 +9,6 @@ namespace ApplicationLayer.Interfaces
     public interface IInventoryService
     {
         Task<InventoryTransactionDto> AdjustAsync(AdjustStockRequest request, int? userId, CancellationToken ct);
+        Task<List<LowStockBookDto>> GetLowStockAsync(CancellationToken ct);
     }
 }

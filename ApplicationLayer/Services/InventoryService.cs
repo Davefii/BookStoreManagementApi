@@ -85,5 +85,23 @@ namespace ApplicationLayer.Services
             };
 
         }
+    
+        public async Task<List<LowStockBookDto>> GetLowStockAsync(CancellationToken ct)
+        {
+            return await db.Books
+                .AsNoTracking()
+                .Where(b => b.IsActive && b.StockQuantity <= b.MinimumStockLevel)
+                .OrderBy(b => b.StockQuantity)
+                .ThenBy(b => b.Title)
+                .Select(b => new LowStockBookDto
+                {
+                    Id = b.Id,
+                    Title = b.Title,
+                    Isbn = b.Isbn,
+                    StockQuantity = b.StockQuantity,
+                    MinimumStockLevel = b.MinimumStockLevel
+                })
+                .ToListAsync(ct);
+        }
     }
 }

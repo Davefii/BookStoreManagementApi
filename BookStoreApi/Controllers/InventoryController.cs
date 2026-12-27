@@ -16,4 +16,7 @@ public class InventoryController(IInventoryService inventory) : ControllerBase
         var result = await inventory.AdjustAsync(request, null, ct);
         return StatusCode(StatusCodes.Status201Created, result);
     }
+    [HttpGet("low-stock")]
+    public async Task<ActionResult<List<LowStockBookDto>>> GetLowStock(CancellationToken ct)
+    => Ok(await inventory.GetLowStockAsync(ct));
 }
