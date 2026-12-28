@@ -1,4 +1,5 @@
-﻿using ApplicationLayer.DTOs.InventoryTransaction;
+﻿using ApplicationLayer.DTOs.Common;
+using ApplicationLayer.DTOs.InventoryTransaction;
 using ApplicationLayer.Interfaces;
 using DomainLayer.Entities;
 using DomainLayer.Enums;
@@ -85,7 +86,7 @@ namespace ApplicationLayer.Services
             };
 
         }
-    
+
         public async Task<List<LowStockBookDto>> GetLowStockAsync(CancellationToken ct)
         {
             return await db.Books
@@ -102,6 +103,37 @@ namespace ApplicationLayer.Services
                     MinimumStockLevel = b.MinimumStockLevel
                 })
                 .ToListAsync(ct);
+        }
+        public async Task<PagedResult<InventoryTransactionDto>> GetTransactionsAsync(InventoryTransactionQuery q, CancellationToken ct)
+        {
+            var query = db.InventoryTransactions.AsNoTracking();
+            if (q.BookId.HasValue)
+                query = query.Where(t => t.BookId == q.BookId);
+            
+            var totalCount = await query.CountAsync(ct);
+            var items = await query
+                .OrderByDescending(t => t.CreatedAt).ThenByDescending(I => I.Id)
+                .Skip((q.Page - 1) * q.PageSize)
+                .Take(q.PageSize)
+                .Select(t => new InventoryTransactionDto
+                {
+                    Id = t.Id,
+                    BookId = t.BookId,
+                    BookTitle = t.Book.Title,
+                    TransactionType = t.TransactionType,
+                    Quantity = t.Quantity,
+                    PreviousQuantity = t.PreviousQuantity,
+                    NewQuantity = t.NewQuantity,
+                    Reason = t.Reason,
+                    CreatedAt = t.CreatedAt
+                }).ToListAsync(ct);
+            return new PagedResult<InventoryTransactionDto>
+            {
+                Items = items,
+                Page = q.Page,
+                PageSize = q.PageSize,
+                TotalCount = totalCount
+            };
         }
     }
 }
