@@ -1,4 +1,5 @@
 ﻿using ApplicationLayer.Interfaces;
+using InfrastructureLayer.Auth;
 using InfrastructureLayer.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,7 @@ namespace InfrastructureLayer
             services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(connectionString));
             services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+            services.AddSingleton<IPasswordService, PasswordService>();
             return services;
         }
     }
