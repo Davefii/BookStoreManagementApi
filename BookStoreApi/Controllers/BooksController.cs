@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookStoreApi.Controllers;
 
 [ApiController]
-[Route("api/v1/books")]
+[Route("api/[Controller]")]
 public class BooksController(IBookService books) : ControllerBase
 {
 

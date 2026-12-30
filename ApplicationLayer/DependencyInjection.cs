@@ -19,6 +19,7 @@ namespace ApplicationLayer
             services.AddScoped<IBookService, BookService>();
             services.AddScoped<IInventoryService, InventoryService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<ICustomerService, CustomerService>();
             return services;
         }
     }

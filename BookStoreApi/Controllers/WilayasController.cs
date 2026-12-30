@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookStoreApi.Controllers;
 
 [ApiController]
-[Route("api/v1/wilayas")]
+[Route("api/[Controller]")]
 public class WilayasController(IWilayaService wilayas) : ControllerBase
 {
     [HttpGet("ListWilayas", Name = "ListWilayas")]

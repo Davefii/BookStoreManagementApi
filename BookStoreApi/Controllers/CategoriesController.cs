@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookStoreApi.Controllers;
 
 [ApiController]
-[Route("api/v1/categories")]
+[Route("api/[Controller]")]
 public class CategoriesController(ICategoryService categories) : ControllerBase
 {
     [HttpGet("ListCategories", Name = "ListCategories")]

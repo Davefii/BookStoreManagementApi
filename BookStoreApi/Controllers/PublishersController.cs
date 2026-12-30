@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookStoreApi.Controllers;
 
 [ApiController]
-[Route("api/v1/publishers")]
+[Route("api/[Controller]")]
 public class PublishersController(IPublisherService publishers) : ControllerBase
 {
     [HttpGet("ListPublishers", Name = "ListPublishers")]

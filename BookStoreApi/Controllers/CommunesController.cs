@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookStoreApi.Controllers;
 
 [ApiController]
-[Route("api/v1/communes")]
+[Route("api/[Controller]")]
 public class CommunesController(ICommuneService communes) : ControllerBase
 {
     [HttpGet("ListCommunes", Name = "ListCommunes")]

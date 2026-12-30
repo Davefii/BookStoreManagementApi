@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookStoreApi.Controllers;
 
 [ApiController]
-[Route("api/v1/inventory")]
+[Route("api/[Controller]")]
 public class InventoryController(IInventoryService inventory) : ControllerBase
 {
     [HttpPost("adjustments")]
