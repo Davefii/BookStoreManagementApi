@@ -16,4 +16,6 @@ public partial class Wilaya
     public virtual ICollection<Commune> Communes { get; set; } = new List<Commune>();
 
     public virtual ICollection<CustomerAddress> CustomerAddresses { get; set; } = new List<CustomerAddress>();
+
+    public virtual DeliveryFee? DeliveryFee { get; set; }
 }

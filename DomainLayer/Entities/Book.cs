@@ -33,6 +33,8 @@ public partial class Book
 
     public DateTime CreatedAt { get; set; }
 
+    public byte[] RowVersion { get; set; } = null!;
+
     public virtual ICollection<InventoryTransaction> InventoryTransactions { get; set; } = new List<InventoryTransaction>();
 
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();

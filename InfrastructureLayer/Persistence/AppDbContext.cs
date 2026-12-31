@@ -24,6 +24,8 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<CustomerAddress> CustomerAddresses { get; set; }
 
+    public virtual DbSet<DeliveryFee> DeliveryFees { get; set; }
+
     public virtual DbSet<InventoryTransaction> InventoryTransactions { get; set; }
 
     public virtual DbSet<Order> Orders { get; set; }
@@ -69,6 +71,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Language).HasMaxLength(50);
             entity.Property(e => e.MinimumStockLevel).HasDefaultValue(5, "DF_Books_MinStock");
             entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.RowVersion)
+                .IsRowVersion()
+                .IsConcurrencyToken();
             entity.Property(e => e.Title).HasMaxLength(250);
 
             entity.HasOne(d => d.Publisher).WithMany(p => p.Books)
@@ -186,6 +191,20 @@ public partial class AppDbContext : DbContext
                 .HasConstraintName("FK_CustomerAddresses_CommuneWilaya");
         });
 
+        modelBuilder.Entity<DeliveryFee>(entity =>
+        {
+            entity.HasKey(e => e.WilayaId).HasName("PK__Delivery__94A28181AE605067");
+
+            entity.Property(e => e.WilayaId).ValueGeneratedNever();
+            entity.Property(e => e.Fee).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.IsActive).HasDefaultValue(true);
+
+            entity.HasOne(d => d.Wilaya).WithOne(p => p.DeliveryFee)
+                .HasForeignKey<DeliveryFee>(d => d.WilayaId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__DeliveryF__Wilay__503BEA1C");
+        });
+
         modelBuilder.Entity<InventoryTransaction>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__Inventor__3214EC0754BBB071");
@@ -200,6 +219,10 @@ public partial class AppDbContext : DbContext
                 .HasForeignKey(d => d.BookId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_InventoryTransactions_Books");
+
+            entity.HasOne(d => d.Order).WithMany(p => p.InventoryTransactions)
+                .HasForeignKey(d => d.OrderId)
+                .HasConstraintName("FK__Inventory__Order__4D5F7D71");
 
             entity.HasOne(d => d.User).WithMany(p => p.InventoryTransactions)
                 .HasForeignKey(d => d.UserId)
@@ -335,6 +358,8 @@ public partial class AppDbContext : DbContext
             entity.HasKey(e => e.Id).HasName("PK__Users__3214EC07A244DD6F");
 
             entity.HasIndex(e => e.Email, "UQ_Users_Email").IsUnique();
+
+            entity.HasIndex(e => e.Email, "UX_Users_Email").IsUnique();
 
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())", "DF_Users_CreatedAt");
             entity.Property(e => e.Email).HasMaxLength(255);

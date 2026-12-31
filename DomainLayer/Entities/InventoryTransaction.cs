@@ -23,7 +23,11 @@ public partial class InventoryTransaction
 
     public DateTime CreatedAt { get; set; }
 
+    public int? OrderId { get; set; }
+
     public virtual Book Book { get; set; } = null!;
+
+    public virtual Order? Order { get; set; }
 
     public virtual User? User { get; set; }
 }
