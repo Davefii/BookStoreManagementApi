@@ -20,6 +20,7 @@ namespace ApplicationLayer
             services.AddScoped<IInventoryService, InventoryService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<ICustomerService, CustomerService>();
+            services.AddScoped<ICustomerAddressService, CustomerAddressService>();
             return services;
         }
     }
