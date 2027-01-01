@@ -12,6 +12,7 @@ namespace ApplicationLayer.Interfaces
         DbSet<Author> Authors { get; }
         DbSet<Category> Categories { get; }
         DbSet<Publisher> Publishers { get; }
+        DbSet<DeliveryFee> DeliveryFees { get; }
         DbSet<InventoryTransaction> InventoryTransactions { get; }
         DbSet<Wilaya> Wilayas { get; }
         DbSet<Commune> Communes { get; }

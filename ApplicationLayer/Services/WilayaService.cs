@@ -81,9 +81,9 @@ public class WilayaService(IAppDbContext db) : IWilayaService
             ?? throw new NotFoundException("Wilaya not found.");
 
         var hasRelatedRecords = await db.Wilayas.AnyAsync(item => item.Id == id &&
-            (item.Communes.Any() || item.CustomerAddresses.Any()), ct);
+            (item.Communes.Any() || item.CustomerAddresses.Any() || item.DeliveryFee != null), ct);
         if (hasRelatedRecords)
-            throw new ConflictException("This wilaya has communes or customer addresses and cannot be deleted.");
+            throw new ConflictException("This wilaya has related communes, customer addresses, or a delivery fee and cannot be deleted.");
 
         db.Wilayas.Remove(wilaya);
         await db.SaveChangesAsync(ct);
